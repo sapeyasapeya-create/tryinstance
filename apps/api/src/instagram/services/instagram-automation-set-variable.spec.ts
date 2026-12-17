@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { InstagramAutomationRunnerService } from './instagram-automation-runner.service';
+import { InstagramAutomationRunnerService, escapeRegExp } from './instagram-automation-runner.service'; describe('escapeRegExp', () => { it('escapes regex metacharacters in variable names', () => { expect(escapeRegExp('price($)')).toBe('price\(\$\)'); expect(escapeRegExp('item[0]')).toBe('item\[0\]'); }); });
 
 describe('InstagramAutomationRunnerService - ACTION_SET_VARIABLE placeholders', () => {
   let service: InstagramAutomationRunnerService;
