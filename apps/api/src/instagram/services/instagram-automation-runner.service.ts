@@ -5,7 +5,7 @@ import { AiConnectorsService } from '../../ai-connectors/ai-connectors.service';
 import { EmailConnectorsService } from '../../email-connectors/email-connectors.service';
 import { WebhooksService } from '../../webhooks/webhooks.service';
 import { InstagramAiAgentService } from './instagram-ai-agent.service';
-import { isFuzzyKeywordMatch } from '../../common/fuzzy-match';
+import { isFuzzyKeywordMatch } from '../../common/fuzzy-match'; /** Escape regex metacharacters so a variable name matches literally. */ export function escapeRegExp(value: string): string { return value.replace(/[.*+?^${}()|[\]\]/g, '\$&'); }
 
 @Injectable()
 export class InstagramAutomationRunnerService {
@@ -457,8 +457,8 @@ export class InstagramAutomationRunnerService {
         }
 
         for (const [varName, varVal] of Object.entries(executionVariables)) {
-          replyText = replyText.replace(new RegExp(`\\{\\{${varName}\\}\\}`, 'gi'), String(varVal));
-          replyText = replyText.replace(new RegExp(`\\{${varName}\\}`, 'gi'), String(varVal));
+          replyText = replyText.replace(new RegExp(`\\{\\{${escapeRegExp(varName)}\\}\\}`, 'gi'), String(varVal));
+          replyText = replyText.replace(new RegExp(`\\{${escapeRegExp(varName)}\\}`, 'gi'), String(varVal));
         }
 
         const hasFurtherNodes = Array.isArray(nextActionNode.nextNodeIds) && nextActionNode.nextNodeIds.some((id: string) => id && id !== '__EMPTY__');
@@ -824,8 +824,8 @@ export class InstagramAutomationRunnerService {
           }
 
           for (const [varName, varVal] of Object.entries(executionVariables)) {
-            replyText = replyText.replace(new RegExp(`\\{\\{${varName}\\}\\}`, 'gi'), String(varVal));
-            replyText = replyText.replace(new RegExp(`\\{${varName}\\}`, 'gi'), String(varVal));
+            replyText = replyText.replace(new RegExp(`\\{\\{${escapeRegExp(varName)}\\}\\}`, 'gi'), String(varVal));
+            replyText = replyText.replace(new RegExp(`\\{${escapeRegExp(varName)}\\}`, 'gi'), String(varVal));
           }
 
           const hasFurtherNodes = Array.isArray(actionNode.nextNodeIds) && actionNode.nextNodeIds.some((id: string) => id && id !== '__EMPTY__');
